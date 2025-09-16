@@ -1,0 +1,8 @@
+#ignore coping unnecessary files 
+--pycache--/
+*.pyc
+*.pyo
+*.pyd
+.venv
+.env
+.kaggle/

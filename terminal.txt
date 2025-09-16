@@ -1,0 +1,13 @@
+to view the db inside terminal
+docker exec -it airbnb_db psql -U airbnb_user -d airbnb
+
+
+to build a container 
+docker-compose build
+
+to run a container 
+docker-compose up -d
+
+For requirements.txt
+pipreqs E:\Deloitte\Code\Airbnb_project --force 
+

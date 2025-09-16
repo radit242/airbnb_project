@@ -1,0 +1,33 @@
+
+# services that will be run in order to create the container
+services:
+  app:
+    build: . #build the image for app inside the current directory (.)
+    container_name : airbnb_app #name of the container 
+    depends_on: 
+      - db #postgres server 
+    env_file:
+    - .env #load the env file 
+    volumes:
+      - .:/app #connecting the /app which contains all the script to (.) directory 
+    command: python scripts/pipeline.py #run the script 
+
+  db:
+    image : postgres:14 # version 14 postgres 
+    container_name: airbnb_db #name of container 
+    restart: always 
+    environment:
+      #info of the database 
+      POSTGRES_DB : airbnb
+      POSTGRES_USER : airbnb_user
+      POSTGRES_PASSWORD : airbnb_pass
+    ports:
+         - "5432:5432"
+    volumes: #stores the data even when the container is delete
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+
+
+     

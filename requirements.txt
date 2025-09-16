@@ -1,0 +1,8 @@
+pandas
+numpy
+kaggle
+sqlalchemy
+psycopg2-binary
+python-dotenv
+openpyxl
+schedule
